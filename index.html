@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>業務自動化・Web制作サポート | ポートフォリオ＆サービス案内</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --card: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --border: rgba(148, 163, 184, 0.18);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+
+    /* Header */
+    header {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(11, 17, 32, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px;
+    }
+    .logo { font-weight: 700; letter-spacing: 0.02em; font-size: 1.05rem; }
+    .logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 24px; font-size: 0.9rem; color: var(--muted); }
+    .nav-links a:hover { color: var(--text); }
+
+    /* Hero */
+    .hero {
+      padding: 88px 0 72px;
+      text-align: center;
+      background: radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.14), transparent 60%);
+    }
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      background: rgba(56, 189, 248, 0.08);
+      color: var(--accent);
+      font-size: 0.82rem;
+      margin-bottom: 20px;
+    }
+    h1 {
+      font-size: clamp(1.9rem, 4vw, 3rem);
+      line-height: 1.25;
+      margin-bottom: 18px;
+      font-weight: 800;
+    }
+    .hero p {
+      max-width: 640px;
+      margin: 0 auto 32px;
+      color: var(--muted);
+      font-size: 1.02rem;
+    }
+    .cta-group { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      padding: 13px 26px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+      display: inline-block;
+    }
+    .btn:hover { transform: translateY(-1px); opacity: 0.92; }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #0b1120;
+    }
+    .btn-outline {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+    }
+
+    /* Sections */
+    section { padding: 68px 0; }
+    .section-title {
+      font-size: 1.6rem;
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+    .section-sub { color: var(--muted); margin-bottom: 36px; font-size: 0.95rem; }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 26px;
+    }
+    .card h3 { font-size: 1.12rem; margin-bottom: 10px; }
+    .card p { color: var(--muted); font-size: 0.92rem; margin-bottom: 14px; }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag {
+      font-size: 0.78rem;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--card);
+      color: var(--accent);
+    }
+
+    /* Pricing */
+    .price {
+      font-size: 1.5rem;
+      font-weight: 800;
+      margin: 12px 0;
+      color: var(--accent);
+    }
+    .checklist { list-style: none; color: var(--muted); font-size: 0.9rem; }
+    .checklist li { margin-bottom: 8px; padding-left: 18px; position: relative; }
+    .checklist li::before {
+      content: "✓";
+      position: absolute; left: 0; color: var(--accent); font-weight: 700;
+    }
+
+    /* Flow */
+    .flow {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+    }
+    .step {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .step-num {
+      font-size: 0.8rem; color: var(--accent); font-weight: 700; margin-bottom: 6px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 36px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .hero { padding: 64px 0 48px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="logo">Auto<span>Works</span> Portfolio</div>
+      <nav class="nav-links">
+        <a href="#services">対応領域</a>
+        <a href="#works">制作サンプル</a>
+        <a href="#pricing">料金目安</a>
+        <a href="#flow">進行フロー</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="badge">GAS業務自動化 × Web制作・修正</div>
+        <h1>毎日の手作業を、<br>シンプルに自動化します。</h1>
+        <p>
+          Googleスプレッドシート・GAS・Slack/LINE連携による業務自動化から、
+          HTML/CSS・WordPressの表示修正や小規模LP制作まで。
+          非エンジニアの方でも迷わず使える操作マニュアル付きで納品します。
+        </p>
+        <div class="cta-group">
+          <a href="#works" class="btn btn-primary">制作サンプルを見る</a>
+          <a href="#pricing" class="btn btn-outline">料金目安を確認する</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <h2 class="section-title">対応領域</h2>
+        <p class="section-sub">スポットの軽微修正から定型業務の自動化まで、小回りの利く対応が強みです。</p>
+        <div class="grid-3">
+          <div class="card">
+            <h3>スプレッドシート・GAS自動化</h3>
+            <p>フォーム回答の通知、請求書PDFの一括発行、メール自動送信、データ集計・転記を自動化します。</p>
+            <div class="tag-row">
+              <span class="tag">Google Apps Script</span>
+              <span class="tag">Slack / LINE連携</span>
+              <span class="tag">PDF自動生成</span>
+            </div>
+          </div>
+          <div class="card">
+            <h3>HTML / CSS・WordPress修正</h3>
+            <p>スマホ表示の崩れ直し、テキスト・画像差し替え、フォーム設置、軽微な不具合調査に対応します。</p>
+            <div class="tag-row">
+              <span class="tag">レスポンシブ修正</span>
+              <span class="tag">WordPress</span>
+              <span class="tag">LPコーディング</span>
+            </div>
+          </div>
+          <div class="card">
+            <h3>導入マニュアル＆保守サポート</h3>
+            <p>「納品後に触れない」を防ぐため、設定シート化と図解・テキストマニュアルを標準でご用意します。</p>
+            <div class="tag-row">
+              <span class="tag">操作手順書付き</span>
+              <span class="tag">設定シート管理</span>
+              <span class="tag">エラー通知機能</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="works">
+      <div class="container">
+        <h2 class="section-title">制作サンプル（ポートフォリオ）</h2>
+        <p class="section-sub">そのまま実務に導入できる品質でデモを用意しています。</p>
+        <div class="grid-3">
+          <div class="card">
+            <h3>01. 問い合わせ自動通知＋受付採番</h3>
+            <p>Googleフォーム送信時に受付番号を自動採番し、問い合わせ者への自動返信とSlack通知を実行。設定シートから文面変更可能。</p>
+            <div class="tag-row">
+              <span class="tag">GAS</span>
+              <span class="tag">Gmail</span>
+              <span class="tag">Slack Webhook</span>
+            </div>
+          </div>
+          <div class="card">
+            <h3>02. 請求書PDF一括発行ツール</h3>
+            <p>未発行行だけを抽出してA4 PDFを一括生成。Googleドライブへ保存し、誤送信防止のためPDF添付済みGmail下書きを自動作成。</p>
+            <div class="tag-row">
+              <span class="tag">GAS</span>
+              <span class="tag">Google Drive</span>
+              <span class="tag">PDF出力</span>
+            </div>
+          </div>
+          <div class="card">
+            <h3>03. レスポンシブLP（本ページ）</h3>
+            <p>PC・タブレット・スマホすべてに最適化された軽量シングルページLP。外部フレームワーク不要で高速表示・保守性重視。</p>
+            <div class="tag-row">
+              <span class="tag">HTML5</span>
+              <span class="tag">CSS3</span>
+              <span class="tag">レスポンシブ</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <div class="container">
+        <h2 class="section-title">料金目安</h2>
+        <p class="section-sub">ご要件に応じて事前にお見積りします。まずはお気軽にご相談ください。</p>
+        <div class="grid-3">
+          <div class="card">
+            <h3>Web軽微修正 / 簡易GAS</h3>
+            <div class="price">¥5,000 〜</div>
+            <ul class="checklist">
+              <li>スマホ表示崩れ・CSS調整</li>
+              <li>フォーム→メール/Slack単純通知</li>
+              <li>最短1〜2日納品</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>業務自動化スタンダード</h3>
+            <div class="price">¥15,000 〜</div>
+            <ul class="checklist">
+              <li>請求書PDF生成・メール下書き自動化</li>
+              <li>設定シート＋エラー通知機能付き</li>
+              <li>導入・操作マニュアル付属</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>小規模LP制作 / 外部API連携</h3>
+            <div class="price">¥30,000 〜</div>
+            <ul class="checklist">
+              <li>レスポンシブLPコーディング</li>
+              <li>Notion / ChatGPT / 会計API連携</li>
+              <li>納品後2週間の無償不具合対応</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="flow">
+      <div class="container">
+        <h2 class="section-title">ご依頼〜納品の流れ</h2>
+        <p class="section-sub">専門用語は使わず、業務の流れに沿って丁寧にご案内します。</p>
+        <div class="flow">
+          <div class="step">
+            <div class="step-num">STEP 01</div>
+            <h3>ヒアリング</h3>
+            <p style="color: var(--muted); font-size: 0.9rem;">現在の手作業や修正箇所をお伺いし、最短の解決案をご提示します。</p>
+          </div>
+          <div class="step">
+            <div class="step-num">STEP 02</div>
+            <h3>お見積り・ご契約</h3>
+            <p style="color: var(--muted); font-size: 0.9rem;">納期と金額を明確にした上で、クラウドソーシング上で仮払い・着手します。</p>
+          </div>
+          <div class="step">
+            <div class="step-num">STEP 03</div>
+            <h3>実装・動作テスト</h3>
+            <p style="color: var(--muted); font-size: 0.9rem;">テスト環境で動作を確認いただき、細部の調整を行います。</p>
+          </div>
+          <div class="step">
+            <div class="step-num">STEP 04</div>
+            <h3>納品・マニュアル共有</h3>
+            <p style="color: var(--muted); font-size: 0.9rem;">本番環境への反映と操作手順書をお渡しして完了です。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>Portfolio Sample — GAS Automation &amp; Web Development</p>
+    </div>
+  </footer>
+</body>
+</html>
